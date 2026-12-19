@@ -1,5 +1,6 @@
 import {test,expect} from "bun:test";
 import { createSpawner } from "../spawner";
+import { checkAuthDirectoryExist } from "..";
 
 test("spawner test",async()=>{
     const generatedUser = [
@@ -55,4 +56,11 @@ test("spawner test",async()=>{
     }
   ]
     const response = createSpawner({websocketConnectionUrl:"ws://localhost:8080",usersCount:5,userId:"test-user",payload:{users:generatedUser}  });
+})
+
+
+test('auth test',()=>{
+ const result =  checkAuthDirectoryExist();
+
+ expect(result).toBeString()
 })

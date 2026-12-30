@@ -5,6 +5,7 @@ import { access, stat } from "node:fs/promises";
 import * as os from 'node:os'
 import { homedir } from "node:os";
 import path from "node:path";
+import axios from "axios";
 
 function main() {
     const ws = new WebSocket('ws://localhost:8080');
@@ -34,30 +35,11 @@ function main() {
 async function userAuthenticaton() {
     try {
         const getDir = await checkAuthDirectoryExist();
-
+        const getToken= 45;
     } catch (error) {
         if (error instanceof Error) {
             console.log('User is not authenticated, Please do sign in and add Auth token here. ');
-            let tokenInput;
-            let attempt = 5;
-            while(attempt > 0){
-                 tokenInput =await terminalInput();
-                if(!tokenInput || tokenInput.length==0){
-                    console.log('Invalid Token, Enter again: ')
-                    attempt--;
-                    continue;
-                }else{
-                    break;
-                }
-            }
-            if(attempt == 0){
-                console.log('Failed all attempt! Restart Docker container.');
-                process.exit(0);
-            }   
-
-            if(tokenInput){
-                
-            }
+        
 
 
         }
@@ -73,7 +55,7 @@ export async function checkAuthDirectoryExist(): Promise<string> {
         return findDir;
 
     } catch (error) {
-        throw new Error('Auth token not exsist');
+        throw new Error('Auth Directory not exsist');
     }
 }
 
